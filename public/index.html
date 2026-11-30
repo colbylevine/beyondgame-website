@@ -338,16 +338,25 @@ section[id] { scroll-margin-top: 80px; }
 /* About */
 .about-grid { display: grid; gap: 40px; }
 .about-copy { display: grid; gap: 18px; max-width: 40rem; }
+.about-copy h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 2.9rem); font-weight: 800; font-stretch: 108%; line-height: 1.04; letter-spacing: -0.01em; }
 .about-copy p { font-size: 1.125rem; }
 .about-copy .place { display: flex; align-items: center; gap: 10px; color: var(--muted); font-weight: 600; }
 .about-copy .place svg { width: 20px; height: 20px; color: var(--orange-ink); }
-.team h3 { font-size: 1.15rem; font-weight: 800; }
-.team-grid { display: grid; gap: 14px; margin-top: 16px; }
-.person { display: flex; align-items: center; gap: 16px; padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
-.initials { width: 52px; height: 52px; border-radius: 50%; flex: none; display: grid; place-items: center; color: #ffffff; font-family: var(--display); font-weight: 800; font-stretch: 100%; letter-spacing: 0.03em; }
-.person strong { display: block; font-size: 1.06rem; }
-.person span { color: var(--muted); }
-@media (min-width: 900px) { .about-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: start; } }
+.about-work { padding: 24px 26px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.about-work h3, .team h3 { font-size: 1.15rem; font-weight: 800; }
+.about-work dl { display: grid; gap: 18px; margin: 16px 0 0; }
+.about-work dt { font-weight: 700; color: var(--heading); }
+.about-work dd { margin: 4px 0 0; color: var(--muted); }
+.team { margin-top: clamp(48px, 6vw, 72px); }
+.team-grid { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.person { display: grid; gap: 2px; align-content: start; }
+.person img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); margin-bottom: 10px; }
+.person strong { font-size: 1.06rem; }
+.person span { color: var(--muted); font-size: 0.95rem; }
+@media (min-width: 900px) {
+  .about-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: start; }
+  .team-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+}
 
 /* Closing band */
 .closing { background: var(--navy-deep); color: var(--on-band); }
@@ -680,23 +689,36 @@ section[id] { scroll-margin-top: 80px; }
   </section>
 
   <section class="section tinted" id="about" aria-labelledby="about-title">
-    <div class="wrap about-grid">
-      <div class="about-copy">
-        <h2 id="about-title" class="section-head-title" style="font-size: clamp(1.9rem, 1.3rem + 2.2vw, 2.9rem); font-weight: 800; font-stretch: 108%; line-height: 1.04;">About Beyond the Game</h2>
-        <p>Beyond the Game Inc. is a nonprofit organization that helps athletes talk openly about mental health. We share real stories through our podcast, <em>Beyond the Game: Stories</em>, and practical articles for athletes, parents and coaches.</p>
-        <p>Our goal is simple. No athlete should feel like they're the only one struggling, and every athlete should know where to turn for help.</p>
-        <p class="place">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          Based in Englewood, New Jersey
-        </p>
-      </div>
-      <div class="team">
-        <h3>Leadership</h3>
-        <div class="team-grid">
-          <div class="person"><span class="initials" style="background: var(--green)" aria-hidden="true">ML</span><div><strong>Melanie Levine</strong><span>President</span></div></div>
-          <div class="person"><span class="initials" style="background: var(--orange-ink)" aria-hidden="true">MB</span><div><strong>Marla Baum</strong><span>Secretary</span></div></div>
-          <div class="person"><span class="initials" style="background: var(--blue)" aria-hidden="true">TB</span><div><strong>Tal Brandwein</strong><span>Treasurer</span></div></div>
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-copy">
+          <h2 id="about-title">About Beyond the Game</h2>
+          <p>Beyond the Game Inc. is a nonprofit organization that helps athletes talk openly about mental health. We share real stories through our podcast, <em>Beyond the Game: Stories</em>, and practical articles for athletes, parents and coaches.</p>
+          <p>Our goal is simple. No athlete should feel like they're the only one struggling, and every athlete should know where to turn for help.</p>
+          <p class="place">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            Based in Englewood, New Jersey
+          </p>
         </div>
+        <div class="about-work">
+          <h3>What we do</h3>
+          <dl>
+            <div><dt>Share athletes' stories</dt><dd>On <em>Beyond the Game: Stories</em>, athletes from football, pickleball and golf talk about pressure, injury, identity and what it takes to keep going.</dd></div>
+            <div><dt>Publish practical guides</dt><dd>Short articles help athletes, parents and coaches handle the hard parts of a season, from a tough coach to a bad game.</dd></div>
+            <div><dt>Point to a next step</dt><dd>Every story and article ends with something you can do, and says when it's time to bring in a parent, counselor or doctor.</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="team">
+        <h3 id="team-title">Our team</h3>
+        <!-- Placeholder photos: replace each img src with the person's photo (portrait, 4:5) in assets/team/. -->
+        <ul class="team-grid" aria-labelledby="team-title">
+          <li class="person"><img src="assets/team/placeholder.svg" alt="Photo of Colby Levine coming soon" width="400" height="500" loading="lazy"><strong>Colby Levine</strong><span>Executive Director</span></li>
+          <li class="person"><img src="assets/team/placeholder.svg" alt="Photo of Melanie Levine coming soon" width="400" height="500" loading="lazy"><strong>Melanie Levine</strong><span>President, Board of Directors</span></li>
+          <li class="person"><img src="assets/team/placeholder.svg" alt="Photo of Marla Baum coming soon" width="400" height="500" loading="lazy"><strong>Marla Baum</strong><span>Secretary, Board of Directors</span></li>
+          <li class="person"><img src="assets/team/placeholder.svg" alt="Photo of Tal Brandwein coming soon" width="400" height="500" loading="lazy"><strong>Tal Brandwein</strong><span>Treasurer, Board of Directors</span></li>
+        </ul>
       </div>
     </div>
   </section>
