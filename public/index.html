@@ -21,7 +21,7 @@
 <style>
 /* Layout: a care-organization home page: utility bar, navy header and hero with an overlapping podcast card,
    audience cards, "what makes us different" pillars, video stories, a stats band, articles, leadership,
-   a closing band and a crisis-aware footer. Colors come from the logo: wordmark navy plus the sport colors. */
+   a closing band and a footer. Colors come from the logo: wordmark navy plus the sport colors. */
 :root {
   --navy: #083964;            /* wordmark navy */
   --navy-deep: #052a4b;
@@ -138,12 +138,8 @@ section[id] { scroll-margin-top: 80px; }
 .utility nav { display: flex; gap: 22px; }
 .utility a { color: var(--on-band); text-decoration: none; }
 .utility a:hover { text-decoration: underline; }
-.crisis-line { display: flex; align-items: center; gap: 8px; color: var(--on-band); }
-.crisis-line strong { font-family: var(--display); font-weight: 800; letter-spacing: 0.02em; }
-.crisis-line .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); flex: none; }
 @media (max-width: 719px) {
-  .utility nav { display: none; }
-  .utility .wrap { justify-content: center; }
+  .utility { display: none; }
 }
 
 /* Header */
@@ -363,13 +359,6 @@ section[id] { scroll-margin-top: 80px; }
 
 /* Footer */
 .site-footer { background: var(--surface); border-top: 1px solid var(--line); font-size: 0.95rem; }
-.help-box {
-  display: grid; gap: 10px; margin-top: 48px; padding: 22px 24px;
-  background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--orange); border-radius: var(--radius);
-}
-.help-box h2 { font-size: 1.25rem; font-weight: 800; }
-.help-box p { color: var(--ink); }
-.help-box .big { font-family: var(--display); font-weight: 900; font-size: 1.15em; color: var(--heading); }
 .footer-grid { display: grid; gap: 32px; padding-block: 48px 28px; }
 .footer-brand { display: grid; gap: 14px; align-content: start; max-width: 22rem; }
 .footer-brand img { height: 46px; width: auto; }
@@ -427,7 +416,6 @@ section[id] { scroll-margin-top: 80px; }
       <a href="#who">For parents</a>
       <a href="#who">For coaches</a>
     </nav>
-    <p class="crisis-line"><span class="dot" aria-hidden="true"></span>Need to talk now? Call or text <strong>988</strong></p>
   </div>
 </div>
 
@@ -737,11 +725,6 @@ section[id] { scroll-margin-top: 80px; }
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="help-box" role="note" aria-labelledby="help-title">
-      <h2 id="help-title">Need to talk to someone now?</h2>
-      <p>Call or text <span class="big">988</span> to reach the 988 Suicide &amp; Crisis Lifeline. It's free, confidential and open 24/7 in the US.</p>
-      <p>You can also text <span class="big">HOME</span> to <span class="big">741741</span> to reach the Crisis Text Line. If someone is in immediate danger, call 911.</p>
-    </div>
     <div class="footer-grid">
       <div class="footer-brand">
         <img class="logo-on-light" src="assets/logo-full.png" alt="Beyond the Game" width="186" height="46">
@@ -819,7 +802,6 @@ section[id] { scroll-margin-top: 80px; }
 
     <div class="note">
       <p><strong>One coach doesn't get to decide what you're worth</strong>, as an athlete or as a person.</p>
-      <p>If you're struggling and need to talk to someone right now, call or text 988.</p>
     </div>
     <div class="next">
       <a class="btn btn-navy" href="#podcast">Hear athletes' stories</a>
@@ -854,7 +836,6 @@ section[id] { scroll-margin-top: 80px; }
 
     <div class="note">
       <p><strong>It's also okay to step back or try a different sport.</strong> Your worth was never about a roster spot.</p>
-      <p>If you're struggling and need to talk to someone right now, call or text 988.</p>
     </div>
     <div class="next">
       <a class="btn btn-navy" href="https://open.spotify.com/episode/7nMOUzbX61rC5qk8JavpLe" target="_blank" rel="noopener">Hear Shenelle's episode ↗</a>
@@ -891,7 +872,6 @@ section[id] { scroll-margin-top: 80px; }
 
     <div class="note">
       <p><strong>High standards and kindness to yourself can go together.</strong> The best athletes learn both.</p>
-      <p>If you're struggling and need to talk to someone right now, call or text 988.</p>
     </div>
     <div class="next">
       <a class="btn btn-navy" href="https://open.spotify.com/episode/6CkPLJzsRa05wNSWEgPrIT" target="_blank" rel="noopener">Hear Oscar's episode ↗</a>
@@ -924,7 +904,6 @@ section[id] { scroll-margin-top: 80px; }
 
     <div class="note">
       <p><strong>One game is one game.</strong> The next one starts fresh.</p>
-      <p>If you're struggling and need to talk to someone right now, call or text 988.</p>
     </div>
     <div class="next">
       <a class="btn btn-navy" href="https://open.spotify.com/episode/5bH1h2RCnE9SYL9xCTpN9s" target="_blank" rel="noopener">Hear Josh's episode ↗</a>
