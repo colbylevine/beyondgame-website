@@ -332,8 +332,20 @@ section[id] { scroll-margin-top: 80px; }
 .art-card p { color: var(--muted); }
 .art-card .more { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--line); color: var(--link); font-weight: 700; }
 .art-card .more .runtime { color: var(--muted); }
-@media (min-width: 600px) { .articles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1040px) { .articles-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.art-card { min-height: 0; }
+.topics { display: grid; gap: clamp(40px, 5vw, 64px); margin-top: 44px; }
+.topic-group { display: grid; gap: 20px; padding-top: 28px; border-top: 1px solid var(--line); }
+.topic-head { display: grid; gap: 8px; align-content: start; }
+.topic-head h3 { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.8rem); font-weight: 800; font-stretch: 106%; line-height: 1.08; }
+.topic-head p:not(.eyebrow) { color: var(--muted); max-width: 22rem; }
+.topic-grid { display: grid; gap: 20px; }
+@media (min-width: 640px) {
+  .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .topic-grid .wide { grid-column: 1 / -1; }
+}
+@media (min-width: 1040px) {
+  .topic-group { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 40px; }
+}
 
 /* About */
 .about-grid { display: grid; gap: 40px; }
@@ -659,85 +671,121 @@ section[id] { scroll-margin-top: 80px; }
         <h2 id="articles-title">Help for the hard parts of the season</h2>
         <p>Short, practical reads for athletes and the people who support them.</p>
       </div>
-      <div class="articles-grid">
-        <a class="art-card" href="#bad-coach">
-          <p class="eyebrow tag"><i style="background: var(--blue)"></i>Team life</p>
-          <h3>Dealing with a bad coach</h3>
-          <p>How to tell tough coaching from harmful coaching, what you can do about it, and when to bring in an adult.</p>
-          <span class="more">Read article <span class="runtime">4 min</span></span>
-        </a>
-        <a class="art-card" href="#motivation">
-          <p class="eyebrow tag"><i style="background: var(--green)"></i>Mindset</p>
-          <h3>Losing motivation</h3>
-          <p>Why the spark fades, how to get it back, and how to tell when it's more than a slump.</p>
-          <span class="more">Read article <span class="runtime">4 min</span></span>
-        </a>
-        <a class="art-card" href="#expectations">
-          <p class="eyebrow tag"><i style="background: var(--orange)"></i>Pressure</p>
-          <h3>High expectations</h3>
-          <p>When high standards push you forward, when they start to weigh you down, and what parents can do.</p>
-          <span class="more">Read article <span class="runtime">4 min</span></span>
-        </a>
-        <a class="art-card" href="#bounce-back">
-          <p class="eyebrow tag"><i style="background: #8a4b2c"></i>Setbacks</p>
-          <h3>Bouncing back from a loss or a bad game</h3>
-          <p>What to do in the first 24 hours, how to review it without reliving it, and who to lean on.</p>
-          <span class="more">Read article <span class="runtime">4 min</span></span>
-        </a>
-        <a class="art-card" href="#performance-anxiety">
-          <p class="eyebrow tag"><i style="background: var(--orange)"></i>Pressure</p>
-          <h3>Overcoming Performance Anxiety</h3>
-          <p>Why nerves take over before big moments, how a pre-game routine helps, and why one performance doesn't define you.</p>
-          <span class="more">Read article <span class="runtime">2 min</span></span>
-        </a>
-        <a class="art-card" href="#comparison">
-          <p class="eyebrow tag"><i style="background: var(--green)"></i>Mindset</p>
-          <h3>How to Stop Comparing Yourself to Other Athletes</h3>
-          <p>Why comparison creeps in, how to measure your own progress, and how to learn from others without competing with everyone.</p>
-          <span class="more">Read article <span class="runtime">2 min</span></span>
-        </a>
-        <a class="art-card" href="#injury">
-          <p class="eyebrow tag"><i style="background: #8a4b2c"></i>Setbacks</p>
-          <h3>Dealing With an Injury and the Mental Side of Recovery</h3>
-          <p>The emotional side of getting hurt, why rushing back can backfire, and how to stay connected while you recover.</p>
-          <span class="more">Read article <span class="runtime">2 min</span></span>
-        </a>
-        <a class="art-card" href="#benched">
-          <p class="eyebrow tag"><i style="background: var(--blue)"></i>Team life</p>
-          <h3>How to Handle Being Benched as an Athlete</h3>
-          <p>How to talk to your coach about playing time, what you can still control, and why minutes don't measure your worth.</p>
-          <span class="more">Read article <span class="runtime">2 min</span></span>
-        </a>
-        <a class="art-card" href="#identity">
-          <p class="eyebrow tag"><i style="background: var(--green)"></i>Mindset</p>
-          <h3>Finding Your Identity Outside of Sports</h3>
-          <p>When being an athlete becomes your whole identity, and how strengths, interests and friendships outside sports keep you steady.</p>
-          <span class="more">Read article <span class="runtime">2 min</span></span>
-        </a>
-        <a class="art-card" href="#balance">
-          <p class="eyebrow tag"><i style="background: var(--blue)"></i>Balance</p>
-          <h3>How to Balance School, Sports, and Your Personal Life</h3>
-          <p>Practical ways student-athletes can plan their week, set priorities and still make time for rest, friends and family.</p>
-          <span class="more">Read article <span class="runtime">2 min</span></span>
-        </a>
-        <a class="art-card" href="#toxic-team">
-          <p class="eyebrow tag"><i style="background: var(--blue)"></i>Team life</p>
-          <h3>Navigating a Toxic Team Environment</h3>
-          <p>Signs a team culture has turned unhealthy, how to speak up, and when a different environment might be the better choice.</p>
-          <span class="more">Read article <span class="runtime">2 min</span></span>
-        </a>
-        <a class="art-card" href="#confidence">
-          <p class="eyebrow tag"><i style="background: var(--green)"></i>Mindset</p>
-          <h3>How to Rebuild Your Confidence as an Athlete</h3>
-          <p>Why confidence dips, how small wins and kinder self-talk rebuild it, and why the process takes patience.</p>
-          <span class="more">Read article <span class="runtime">2 min</span></span>
-        </a>
-        <a class="art-card" href="#ask-for-help">
-          <p class="eyebrow tag"><i style="background: var(--orange)"></i>Getting help</p>
-          <h3>Knowing When to Ask for Help as an Athlete</h3>
-          <p>Why speaking up feels hard, signs something needs attention, and how to start the conversation with someone you trust.</p>
-          <span class="more">Read article <span class="runtime">3 min</span></span>
-        </a>
+      <div class="topics">
+        <section class="topic-group" aria-labelledby="topic-pressure">
+          <header class="topic-head">
+            <p class="eyebrow tag"><i style="background: var(--orange)"></i>4 articles</p>
+            <h3 id="topic-pressure">Pressure and confidence</h3>
+            <p>Nerves, expectations and the voice in your head.</p>
+          </header>
+          <div class="topic-grid">
+          <a class="art-card" href="#performance-anxiety">
+            <p class="eyebrow tag"><i style="background: var(--orange)"></i>Pressure and confidence</p>
+            <h3>Overcoming Performance Anxiety</h3>
+            <p>Why nerves take over before big moments, how a pre-game routine helps, and why one performance doesn't define you.</p>
+            <span class="more">Read article <span class="runtime">2 min</span></span>
+          </a>
+          <a class="art-card" href="#expectations">
+            <p class="eyebrow tag"><i style="background: var(--orange)"></i>Pressure and confidence</p>
+            <h3>High expectations</h3>
+            <p>When high standards push you forward, when they start to weigh you down, and what parents can do.</p>
+            <span class="more">Read article <span class="runtime">4 min</span></span>
+          </a>
+          <a class="art-card" href="#confidence">
+            <p class="eyebrow tag"><i style="background: var(--orange)"></i>Pressure and confidence</p>
+            <h3>How to Rebuild Your Confidence as an Athlete</h3>
+            <p>Why confidence dips, how small wins and kinder self-talk rebuild it, and why the process takes patience.</p>
+            <span class="more">Read article <span class="runtime">2 min</span></span>
+          </a>
+          <a class="art-card" href="#comparison">
+            <p class="eyebrow tag"><i style="background: var(--orange)"></i>Pressure and confidence</p>
+            <h3>How to Stop Comparing Yourself to Other Athletes</h3>
+            <p>Why comparison creeps in, how to measure your own progress, and how to learn from others without competing with everyone.</p>
+            <span class="more">Read article <span class="runtime">2 min</span></span>
+          </a>
+          </div>
+        </section>
+        <section class="topic-group" aria-labelledby="topic-setbacks">
+          <header class="topic-head">
+            <p class="eyebrow tag"><i style="background: #8a4b2c"></i>4 articles</p>
+            <h3 id="topic-setbacks">Setbacks</h3>
+            <p>Bad games, injuries, the bench and the slumps in between.</p>
+          </header>
+          <div class="topic-grid">
+          <a class="art-card" href="#bounce-back">
+            <p class="eyebrow tag"><i style="background: #8a4b2c"></i>Setbacks</p>
+            <h3>Bouncing back from a loss or a bad game</h3>
+            <p>What to do in the first 24 hours, how to review it without reliving it, and who to lean on.</p>
+            <span class="more">Read article <span class="runtime">4 min</span></span>
+          </a>
+          <a class="art-card" href="#injury">
+            <p class="eyebrow tag"><i style="background: #8a4b2c"></i>Setbacks</p>
+            <h3>Dealing With an Injury and the Mental Side of Recovery</h3>
+            <p>The emotional side of getting hurt, why rushing back can backfire, and how to stay connected while you recover.</p>
+            <span class="more">Read article <span class="runtime">2 min</span></span>
+          </a>
+          <a class="art-card" href="#benched">
+            <p class="eyebrow tag"><i style="background: #8a4b2c"></i>Setbacks</p>
+            <h3>How to Handle Being Benched as an Athlete</h3>
+            <p>How to talk to your coach about playing time, what you can still control, and why minutes don't measure your worth.</p>
+            <span class="more">Read article <span class="runtime">2 min</span></span>
+          </a>
+          <a class="art-card" href="#motivation">
+            <p class="eyebrow tag"><i style="background: #8a4b2c"></i>Setbacks</p>
+            <h3>Losing motivation</h3>
+            <p>Why the spark fades, how to get it back, and how to tell when it's more than a slump.</p>
+            <span class="more">Read article <span class="runtime">4 min</span></span>
+          </a>
+          </div>
+        </section>
+        <section class="topic-group" aria-labelledby="topic-team">
+          <header class="topic-head">
+            <p class="eyebrow tag"><i style="background: var(--blue)"></i>2 articles</p>
+            <h3 id="topic-team">Coaches and teammates</h3>
+            <p>When the people around you make the game harder.</p>
+          </header>
+          <div class="topic-grid">
+          <a class="art-card" href="#bad-coach">
+            <p class="eyebrow tag"><i style="background: var(--blue)"></i>Coaches and teammates</p>
+            <h3>Dealing with a bad coach</h3>
+            <p>How to tell tough coaching from harmful coaching, what you can do about it, and when to bring in an adult.</p>
+            <span class="more">Read article <span class="runtime">4 min</span></span>
+          </a>
+          <a class="art-card" href="#toxic-team">
+            <p class="eyebrow tag"><i style="background: var(--blue)"></i>Coaches and teammates</p>
+            <h3>Navigating a Toxic Team Environment</h3>
+            <p>Signs a team culture has turned unhealthy, how to speak up, and when a different environment might be the better choice.</p>
+            <span class="more">Read article <span class="runtime">2 min</span></span>
+          </a>
+          </div>
+        </section>
+        <section class="topic-group" aria-labelledby="topic-life">
+          <header class="topic-head">
+            <p class="eyebrow tag"><i style="background: var(--green)"></i>3 articles</p>
+            <h3 id="topic-life">Life beyond the game</h3>
+            <p>Getting support, and staying yourself off the field.</p>
+          </header>
+          <div class="topic-grid">
+          <a class="art-card wide" href="#ask-for-help">
+            <p class="eyebrow tag"><i style="background: var(--green)"></i>Life beyond the game</p>
+            <h3>Knowing When to Ask for Help as an Athlete</h3>
+            <p>Why speaking up feels hard, signs something needs attention, and how to start the conversation with someone you trust.</p>
+            <span class="more">Read article <span class="runtime">3 min</span></span>
+          </a>
+          <a class="art-card" href="#identity">
+            <p class="eyebrow tag"><i style="background: var(--green)"></i>Life beyond the game</p>
+            <h3>Finding Your Identity Outside of Sports</h3>
+            <p>When being an athlete becomes your whole identity, and how strengths, interests and friendships outside sports keep you steady.</p>
+            <span class="more">Read article <span class="runtime">2 min</span></span>
+          </a>
+          <a class="art-card" href="#balance">
+            <p class="eyebrow tag"><i style="background: var(--green)"></i>Life beyond the game</p>
+            <h3>How to Balance School, Sports, and Your Personal Life</h3>
+            <p>Practical ways student-athletes can plan their week, set priorities and still make time for rest, friends and family.</p>
+            <span class="more">Read article <span class="runtime">2 min</span></span>
+          </a>
+          </div>
+        </section>
       </div>
     </div>
   </section>
@@ -845,7 +893,7 @@ section[id] { scroll-margin-top: 80px; }
 
 <template id="tpl-bad-coach">
   <article>
-    <p class="eyebrow tag"><i style="background: var(--blue)"></i>Team life · 4 min read</p>
+    <p class="eyebrow tag"><i style="background: var(--blue)"></i>Coaches and teammates · 4 min read</p>
     <h1 tabindex="-1">Dealing with a bad coach</h1>
     <p class="lead">A coach can make a season feel great or make you dread every practice. If your coach yells constantly, plays favorites, ignores you or makes you feel small, it can wear down your love for the game and your confidence off the field too.</p>
 
@@ -879,7 +927,7 @@ section[id] { scroll-margin-top: 80px; }
 
 <template id="tpl-motivation">
   <article>
-    <p class="eyebrow tag"><i style="background: var(--green)"></i>Mindset · 4 min read</p>
+    <p class="eyebrow tag"><i style="background: #8a4b2c"></i>Setbacks · 4 min read</p>
     <h1 tabindex="-1">Losing motivation</h1>
     <p class="lead">Almost every athlete hits a stretch where practice feels like a chore and game day doesn't excite them the way it used to. It doesn't mean you're lazy or that you've stopped caring.</p>
 
@@ -913,7 +961,7 @@ section[id] { scroll-margin-top: 80px; }
 
 <template id="tpl-expectations">
   <article>
-    <p class="eyebrow tag"><i style="background: var(--orange)"></i>Pressure · 4 min read</p>
+    <p class="eyebrow tag"><i style="background: var(--orange)"></i>Pressure and confidence · 4 min read</p>
     <h1 tabindex="-1">High expectations</h1>
     <p class="lead">Pressure comes from everywhere: coaches, parents, scouts, social media, and often yourself. High standards can push you to get better. When every game starts to feel like a test of your worth, pressure turns into stress.</p>
     <blockquote>I'm a very competitive guy. I hold myself to a high standard.<cite>Oscar, on Beyond the Game: Stories</cite></blockquote>
@@ -981,7 +1029,7 @@ section[id] { scroll-margin-top: 80px; }
 
 <template id="tpl-performance-anxiety">
   <article>
-    <p class="eyebrow tag"><i style="background: var(--orange)"></i>Pressure · 2 min read</p>
+    <p class="eyebrow tag"><i style="background: var(--orange)"></i>Pressure and confidence · 2 min read</p>
     <h1 tabindex="-1">Overcoming Performance Anxiety</h1>
 
     <h2>Understand Why Performance Anxiety Happens</h2>
@@ -1010,7 +1058,7 @@ section[id] { scroll-margin-top: 80px; }
 
 <template id="tpl-comparison">
   <article>
-    <p class="eyebrow tag"><i style="background: var(--green)"></i>Mindset · 2 min read</p>
+    <p class="eyebrow tag"><i style="background: var(--orange)"></i>Pressure and confidence · 2 min read</p>
     <h1 tabindex="-1">How to Stop Comparing Yourself to Other Athletes</h1>
 
     <h2>Understand Why Comparison Happens</h2>
@@ -1071,7 +1119,7 @@ section[id] { scroll-margin-top: 80px; }
 
 <template id="tpl-benched">
   <article>
-    <p class="eyebrow tag"><i style="background: var(--blue)"></i>Team life · 2 min read</p>
+    <p class="eyebrow tag"><i style="background: #8a4b2c"></i>Setbacks · 2 min read</p>
     <h1 tabindex="-1">How to Handle Being Benched as an Athlete</h1>
 
     <h2>Understand Why Being Benched Can Be Difficult</h2>
@@ -1102,7 +1150,7 @@ section[id] { scroll-margin-top: 80px; }
 
 <template id="tpl-identity">
   <article>
-    <p class="eyebrow tag"><i style="background: var(--green)"></i>Mindset · 2 min read</p>
+    <p class="eyebrow tag"><i style="background: var(--green)"></i>Life beyond the game · 2 min read</p>
     <h1 tabindex="-1">Finding Your Identity Outside of Sports</h1>
 
     <h2>Understand How Sports Can Become Part of Your Identity</h2>
@@ -1133,7 +1181,7 @@ section[id] { scroll-margin-top: 80px; }
 
 <template id="tpl-balance">
   <article>
-    <p class="eyebrow tag"><i style="background: var(--blue)"></i>Balance · 2 min read</p>
+    <p class="eyebrow tag"><i style="background: var(--green)"></i>Life beyond the game · 2 min read</p>
     <h1 tabindex="-1">How to Balance School, Sports, and Your Personal Life</h1>
 
     <h2>Recognize the Challenges of Being a Student-Athlete</h2>
@@ -1164,7 +1212,7 @@ section[id] { scroll-margin-top: 80px; }
 
 <template id="tpl-toxic-team">
   <article>
-    <p class="eyebrow tag"><i style="background: var(--blue)"></i>Team life · 2 min read</p>
+    <p class="eyebrow tag"><i style="background: var(--blue)"></i>Coaches and teammates · 2 min read</p>
     <h1 tabindex="-1">Navigating a Toxic Team Environment</h1>
 
     <h2>Recognize the Signs of an Unhealthy Team Environment</h2>
@@ -1196,7 +1244,7 @@ section[id] { scroll-margin-top: 80px; }
 
 <template id="tpl-confidence">
   <article>
-    <p class="eyebrow tag"><i style="background: var(--green)"></i>Mindset · 2 min read</p>
+    <p class="eyebrow tag"><i style="background: var(--orange)"></i>Pressure and confidence · 2 min read</p>
     <h1 tabindex="-1">How to Rebuild Your Confidence as an Athlete</h1>
 
     <h2>Understand Why Confidence Changes</h2>
@@ -1229,7 +1277,7 @@ section[id] { scroll-margin-top: 80px; }
 
 <template id="tpl-ask-for-help">
   <article>
-    <p class="eyebrow tag"><i style="background: var(--orange)"></i>Getting help · 3 min read</p>
+    <p class="eyebrow tag"><i style="background: var(--green)"></i>Life beyond the game · 3 min read</p>
     <h1 tabindex="-1">Knowing When to Ask for Help as an Athlete</h1>
 
     <h2>Understand Why Asking for Help Can Be Difficult</h2>
